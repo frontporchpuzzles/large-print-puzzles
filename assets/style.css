@@ -112,6 +112,9 @@ main { padding-bottom: 3rem; }
 
 .printable-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
 .preview-frame { border: 2px solid var(--panel-border); background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+.sampler-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 2rem; align-items: start; }
+.sampler-layout li { margin-bottom: .65rem; }
+@media (max-width: 660px) { .sampler-layout { grid-template-columns: 1fr; } }
 .facts { list-style: none; padding: 0; }
 .facts li { margin-bottom: 0.3em; }
 .download-box { background: var(--panel); border: 2px solid var(--panel-border); border-radius: 10px; padding: 1.2rem; margin: 1.2rem 0; }
