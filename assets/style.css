@@ -128,8 +128,11 @@ main { padding-bottom: 3rem; }
 .book-promo p { margin: 0; }
 .price { font-weight: 700; font-size: 1.3rem; }
 
-.pack-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2rem; align-items: start; }
-.gallery { display: grid; gap: 1rem; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.gallery img { display: block; width: 100%; height: auto; }
+.pack-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.pack-faq dt { font-weight: 700; }
+.pack-faq dd { margin: 0 0 1rem; }
 .buy-box { background: var(--panel); border: 2px solid var(--panel-border); border-radius: 10px; padding: 1.2rem; margin: 1.2rem 0; }
 .checklist { padding-left: 1.3em; }
 .checklist li::marker { content: "\2713  "; color: var(--accent); font-weight: 700; }
@@ -141,7 +144,8 @@ main { padding-bottom: 3rem; }
 @media (max-width: 46rem) {
   html { font-size: 118.75%; }  /* 19px on small screens */
   h1 { font-size: 1.6rem; }
-  .printable-top, .pack-top { grid-template-columns: 1fr; }
+  .printable-top, .gallery, .pack-details { grid-template-columns: 1fr; }
+  .pack-details { gap: 0; }
   .promo { grid-template-columns: 1fr; }
   .promo img { max-width: 10rem; }
   .book-detail { grid-template-columns: 1fr; }
