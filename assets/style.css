@@ -59,6 +59,15 @@ li { margin-bottom: 0.45em; }
 .site-nav a { color: #fff; display: inline-block; padding: 0.45rem 0.7rem; min-height: 48px; line-height: 1.6; text-decoration: none; border-radius: 6px; font-weight: 700; }
 .site-nav a:visited { color: #fff; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { background: var(--accent-dark); text-decoration: underline; }
+.topic-nav { position: relative; }
+.topic-nav summary { color: #fff; cursor: pointer; padding: 0.45rem 0.7rem; min-height: 48px; line-height: 1.6; font-weight: 700; border-radius: 6px; }
+.topic-nav summary:hover, .topic-nav[open] summary { background: var(--accent-dark); }
+.site-nav .topic-nav ul { position: absolute; z-index: 2; inset-inline-start: 0; display: block; width: max-content; max-width: 66vw; padding: 0.25rem; background: var(--accent-dark); box-shadow: 0 4px 12px #0004; border-radius: 6px; }
+.topic-nav a { width: 100%; }
+@media (max-width: 40rem) {
+  .site-nav { position: relative; }
+  .topic-nav { position: static; }
+}
 
 main { padding-bottom: 3rem; }
 .lede { font-size: 1.15rem; color: var(--muted); max-width: 42rem; }
