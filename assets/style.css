@@ -227,3 +227,38 @@ main { padding-bottom: 3rem; }
 .director-preview { margin: 0; }
 .director-preview img { display: block; width: 100%; height: auto; }
 .director-preview figcaption { margin-top: .35rem; }
+
+.search-layout { grid-template-areas: "preview downloads" "preview intro"; grid-template-rows: auto 1fr; row-gap: 1.25rem; }
+.search-preview { grid-area: preview; }
+.search-intro { grid-area: intro; }
+.search-intro > :first-child { margin-top: 0; }
+.search-downloads { grid-area: downloads; display: grid; gap: 0.85rem; margin: 0; }
+.search-dl-item .btn { width: 100%; }
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.4rem; }
+.search-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.95rem; }
+.search-table th, .search-table td { border: 2px solid var(--panel-border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+.search-table th { background: var(--panel); font-weight: 700; }
+.mobile-cell-label { display: none; }
+.trivia-round { background: #fff; border: 2px solid var(--panel-border); border-radius: 10px; padding: 1rem 1.2rem; margin: 1.25rem 0; max-width: 42rem; }
+.trivia-round h3 { margin-top: 0; }
+.trivia-list { padding-left: 1.4rem; }
+.trivia-list > li { margin-bottom: 1rem; }
+.trivia-q { font-weight: 700; margin-bottom: 0.35rem; }
+.trivia-choices { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
+.trivia-choices li { margin: 0; }
+.trivia-letter { font-weight: 700; color: var(--accent-dark); margin-right: 0.25rem; }
+.trivia-answers { margin-top: 0.75rem; border-top: 2px solid var(--panel-border); padding-top: 0.65rem; }
+.trivia-answers summary { font-weight: 700; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.trivia-answers ol { margin-top: 0.5rem; margin-bottom: 0.25rem; }
+@media (max-width: 660px) {
+  .search-layout { grid-template-areas: "downloads" "preview" "intro"; grid-template-rows: auto; }
+  .search-table, .search-table tbody, .search-table tr, .search-table td { display: block; }
+  .search-table { background: transparent; }
+  .search-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .search-table tbody tr { margin-bottom: 0.85rem; border: 2px solid var(--panel-border); border-radius: 10px; background: #fff; }
+  .search-table td { border: 0; padding: 0.45rem 0.75rem; }
+  .search-table td:first-child { background: var(--panel); border-radius: 8px 8px 0 0; font-weight: 700; }
+  .search-table td + td { border-top: 1px solid var(--panel-border); }
+  .mobile-cell-label { display: block; font-weight: 700; }
+  .search-table td:first-child .mobile-cell-label { display: none; }
+}
