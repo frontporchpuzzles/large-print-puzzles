@@ -11,14 +11,16 @@
     const link = event.target.closest?.("a[href]");
     if (!link || (event.type === "auxclick" && event.button !== 1)) return;
     const url = new URL(link.href);
-    if (/^https?:$/.test(url.protocol) && /\.pdf$/i.test(url.pathname)) {
+    const extension = url.pathname.match(/\.(pdf|pptx)$/i)?.[1].toLowerCase();
+    if (/^https?:$/.test(url.protocol) &&
+        (extension === "pdf" || (extension === "pptx" && link.dataset.downloadSlug))) {
       const fileName = url.pathname.split("/").pop();
       url.search = url.hash = url.username = url.password = "";
       send("file_download", {
         file_name: fileName,
-        file_extension: "pdf",
+        file_extension: extension,
         link_url: url.href,
-        printable_slug: fileName.replace(/(?:-answers)?\.pdf$/i, ""),
+        printable_slug: link.dataset.downloadSlug || fileName.replace(/(?:-answers)?\.pdf$/i, ""),
         ...(link.dataset.productSlug && { product_slug: link.dataset.productSlug }),
       });
     } else if (link.dataset.packSlug) {
