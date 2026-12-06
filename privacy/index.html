@@ -12,24 +12,11 @@ window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
 gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
 gtag('js', new Date());
-(() => {
-  const page = new URL(location.href);
-  const campaign = new URLSearchParams();
-  for (const key of ['utm_id', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term',
-                     'utm_content', 'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic']) {
-    if (page.searchParams.has(key)) campaign.set(key, page.searchParams.get(key));
-  }
-  page.search = campaign.toString();
-  page.hash = '';
-  const referrer = document.referrer ? new URL(document.referrer) : null;
-  gtag('config', 'G-HYVMDYVLX8', {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-    cookie_path: "/large-print-puzzles/",
-    page_location: page.href,
-    page_referrer: referrer ? referrer.origin + referrer.pathname : ''
-  });
-})();
+gtag('config', 'G-HYVMDYVLX8', {
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false,
+  cookie_path: "/large-print-puzzles/"
+});
 </script>
 <link rel="canonical" href="https://frontporchpuzzles.github.io/large-print-puzzles/privacy/">
 <meta property="og:site_name" content="Front Porch Puzzles">
@@ -99,7 +86,7 @@ addresses, to run and secure the service. See GitHub&rsquo;s own privacy stateme
 <li>When you buy a pack, checkout happens on Gumroad, which handles your payment and email under its own
 privacy policy. We receive the order details Gumroad provides to sellers, so that we can deliver
 your purchase and answer questions.</li>
-<li>Google Analytics 4 can set first-party analytics cookies and receives the pages you visit, the referring site or page when your browser supplies it, campaign tags, and browser and device information. Google uses IP addresses at collection time to derive location information, then discards them without logging or storing them. See <a href="https://support.google.com/analytics/answer/6004245">how Google Analytics handles this data</a> and <a href="https://tools.google.com/dlpage/gaoptout">Google&rsquo;s Analytics opt-out add-on</a>.</li>
+<li>Google Analytics 4 can set first-party analytics cookies and receives page URLs, including query parameters such as campaign tags, the referrer when your browser supplies it, and browser and device information. Google uses IP addresses at collection time to derive location information, then discards them without logging or storing them. See <a href="https://support.google.com/analytics/answer/6004245">how Google Analytics handles this data</a> and <a href="https://tools.google.com/dlpage/gaoptout">Google&rsquo;s Analytics opt-out add-on</a>.</li>
 </ul>
 <p>Questions: <a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
 <p>Last updated 5 December 2026.</p>
