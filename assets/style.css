@@ -115,7 +115,24 @@ main { padding-bottom: 3rem; }
 .monthly-pack .btn, .promo .btn, .card .btn { font-size: 1rem; padding: 0.55rem 0.75rem; }
 @media (max-width: 57rem) { .monthly-packs ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 32rem) {
+  .site-header .wrap { padding-top: 0.6rem; padding-bottom: 0.55rem; gap: 0.3rem; }
+  .site-nav { width: 100%; }
+  .site-nav > ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.2rem; }
+  .site-nav > ul > li > a, .site-nav .topic-nav summary {
+    display: grid; place-content: center; min-height: 48px; padding: 0.2rem;
+    font-size: 0.9rem; line-height: 1.2; text-align: center; overflow-wrap: anywhere;
+  }
+  .site-nav .topic-nav summary { display: flex; align-items: center; justify-content: center; gap: 0.2rem; }
+  .site-nav .topic-nav summary::before { content: "\25B8"; }
+  .site-nav .topic-nav[open] summary::before { content: "\25BE"; }
+  .site-nav .topic-nav ul { inset-inline-start: auto; inset-inline-end: 0; }
+  .breadcrumbs ol { margin-top: 0.55rem; }
+  .breadcrumbs [aria-current="page"] { display: none; }
+  .download-box .btn-note { line-height: 1.35; }
   .hero { padding-top: 0.65rem; }
+  .hero .lede { font-size: 1rem; line-height: 1.4; margin-bottom: 0.65rem; }
+  .hero .btn { font-size: 1.05rem; padding: 0.55rem 0.5rem; }
+  .monthly-packs { margin-top: 1rem; }
   .monthly-packs ul { grid-template-columns: 1fr; }
 }
 .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; padding: 0; list-style: none; }
