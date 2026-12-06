@@ -4,18 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy | Front Porch Puzzles</title>
-<meta name="description" content="No tracking cookies, no sign-up. How the Front Porch Puzzles website handles privacy.">
+<meta name="description" content="How Front Porch Puzzles uses Google Analytics and handles privacy. No sign-up required.">
 <link rel="sitemap" type="application/xml" href="https://frontporchpuzzles.github.io/large-print-puzzles/sitemap.xml">
+<script defer src="https://www.googletagmanager.com/gtag/js?id=G-HYVMDYVLX8"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+gtag('js', new Date());
+(() => {
+  const page = new URL(location.href);
+  const campaign = new URLSearchParams();
+  for (const key of ['utm_id', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term',
+                     'utm_content', 'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic']) {
+    if (page.searchParams.has(key)) campaign.set(key, page.searchParams.get(key));
+  }
+  page.search = campaign.toString();
+  page.hash = '';
+  const referrer = document.referrer ? new URL(document.referrer) : null;
+  gtag('config', 'G-HYVMDYVLX8', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    cookie_path: "/large-print-puzzles/",
+    page_location: page.href,
+    page_referrer: referrer ? referrer.origin + referrer.pathname : ''
+  });
+})();
+</script>
 <link rel="canonical" href="https://frontporchpuzzles.github.io/large-print-puzzles/privacy/">
 <meta property="og:site_name" content="Front Porch Puzzles">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Privacy">
-<meta property="og:description" content="No tracking cookies, no sign-up. How the Front Porch Puzzles website handles privacy.">
+<meta property="og:description" content="How Front Porch Puzzles uses Google Analytics and handles privacy. No sign-up required.">
 <meta property="og:url" content="https://frontporchpuzzles.github.io/large-print-puzzles/privacy/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy">
-<meta name="twitter:description" content="No tracking cookies, no sign-up. How the Front Porch Puzzles website handles privacy.">
+<meta name="twitter:description" content="How Front Porch Puzzles uses Google Analytics and handles privacy. No sign-up required.">
 <meta property="og:image" content="https://frontporchpuzzles.github.io/large-print-puzzles/images/packs/january-activity-pack-1.jpg">
 <meta property="og:image:width" content="1000">
 <meta property="og:image:height" content="1000">
@@ -29,7 +54,7 @@
  "@type": "WebPage",
  "name": "Privacy",
  "url": "https://frontporchpuzzles.github.io/large-print-puzzles/privacy/",
- "description": "No tracking cookies, no sign-up. How the Front Porch Puzzles website handles privacy."
+ "description": "How Front Porch Puzzles uses Google Analytics and handles privacy. No sign-up required."
 }
 </script>
 <script type="application/ld+json">
@@ -64,9 +89,9 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Privacy</li></ol></nav>
 <h1>Privacy</h1>
 <div class="prose">
-<p class="lede">We don&rsquo;t use analytics.</p>
+<p class="lede">We use Google Analytics to count page views and learn how people find our printables.</p>
 <ul>
-<li>This website doesn&rsquo;t use tracking cookies, advertising networks or social media trackers.</li>
+<li>We don&rsquo;t use advertising networks. Google Signals and ads personalization are off.</li>
 <li>You don&rsquo;t need an account or an email address to download the free printables.</li>
 <li>Video thumbnails come from YouTube, but the embedded player loads from youtube-nocookie.com only when you click play.</li>
 <li>The site is hosted on GitHub Pages. Like any web host, GitHub may keep basic technical logs, such as IP
@@ -74,7 +99,7 @@ addresses, to run and secure the service. See GitHub&rsquo;s own privacy stateme
 <li>When you buy a pack, checkout happens on Gumroad, which handles your payment and email under its own
 privacy policy. We receive the order details Gumroad provides to sellers, so that we can deliver
 your purchase and answer questions.</li>
-<li>We do not currently use a site analytics service.</li>
+<li>Google Analytics 4 can set first-party analytics cookies and receives the pages you visit, the referring site or page when your browser supplies it, campaign tags, and browser and device information. Google uses IP addresses at collection time to derive location information, then discards them without logging or storing them. See <a href="https://support.google.com/analytics/answer/6004245">how Google Analytics handles this data</a> and <a href="https://tools.google.com/dlpage/gaoptout">Google&rsquo;s Analytics opt-out add-on</a>.</li>
 </ul>
 <p>Questions: <a href="mailto:frontporchpuzzles@proton.me">frontporchpuzzles@proton.me</a></p>
 <p>Last updated 5 December 2026.</p>
