@@ -16,5 +16,6 @@ for (const link of document.querySelectorAll(".lite-video-play[data-video-id]"))
     frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.videoId}?autoplay=1`;
     link.replaceWith(frame);
     frame.focus();
+    document.dispatchEvent(new CustomEvent("fpp:video-play", { detail: link.dataset.videoId }));
   });
 }
