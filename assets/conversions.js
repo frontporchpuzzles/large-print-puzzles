@@ -1,7 +1,9 @@
 (() => {
   function send(name, params = {}) {
     if (typeof window.gtag === "function") {
-      window.gtag("event", name, { ...params, transport_type: "beacon" });
+      window.gtag("event", name, {
+        ...params, page_path: window.location.pathname, transport_type: "beacon",
+      });
     }
   }
 
@@ -17,12 +19,14 @@
         file_extension: "pdf",
         link_url: url.href,
         printable_slug: fileName.replace(/(?:-answers)?\.pdf$/i, ""),
+        ...(link.dataset.productSlug && { product_slug: link.dataset.productSlug }),
       });
     } else if (link.dataset.packSlug) {
       const itemId = link.dataset.packSlug;
       const value = Number(link.dataset.packPrice);
       send("begin_checkout", {
         item_id: itemId,
+        product_slug: itemId,
         value,
         currency: "USD",
         items: [{ item_id: itemId, price: value, quantity: 1 }],

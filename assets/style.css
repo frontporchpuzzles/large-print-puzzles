@@ -215,3 +215,11 @@ main { padding-bottom: 3rem; }
   .site-header, .site-nav, .site-footer, .breadcrumbs, .promo, .book-promo, .btn { display: none !important; }
   body { background: #fff; }
 }
+.director-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+.director-preview { margin: 0; }
+.director-preview img { display: block; width: 100%; height: auto; }
+.director-preview figcaption { margin-top: .35rem; }
