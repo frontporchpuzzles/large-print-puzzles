@@ -1,0 +1,13 @@
+.screen-previews {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: 1.5rem;
+}
+.screen-preview { margin: 0; }
+.screen-preview figcaption { margin-bottom: .45rem; font-weight: 700; }
+.screen-preview-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.screen-preview img { display: block; width: 100%; height: auto; }
+.screen-preview-host { max-width: 19rem; }
+@media (max-width: 580px) {
+  .screen-preview-pair { grid-template-columns: minmax(0, 1fr); }
+}

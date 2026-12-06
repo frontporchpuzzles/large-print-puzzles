@@ -1,0 +1,93 @@
+(() => {
+  const player = document.querySelector("[data-tv-round]");
+  if (!player) return;
+
+  const stage = player.querySelector(".tv-stage");
+  const slides = [...stage.children];
+  const back = player.querySelector("[data-tv-back]");
+  const next = player.querySelector("[data-tv-next]");
+  const fullscreen = player.querySelector("[data-tv-fullscreen]");
+  const toolbar = player.querySelector(".tv-toolbar");
+  const announcement = player.querySelector("[role=status]");
+  let index = 0;
+  let started = false;
+  let completed = false;
+
+  function track(action) {
+    document.dispatchEvent(new CustomEvent("fpp:tv-round-" + action, {
+      detail: player.dataset.tvRound,
+    }));
+  }
+
+  function show(target) {
+    if (target < 0 || target >= slides.length || target === index) return;
+    slides[index].hidden = true;
+    slides[target].hidden = false;
+    index = target;
+    const slide = slides[index];
+    const last = slides.length - 1;
+    back.disabled = index === 0;
+    next.textContent = index === 0 ? "Start round" : index === last ? "Play again" :
+      index === last - 1 ? "Finish round" : index % 2 ? "Reveal answer" : "Next question";
+    announcement.textContent = slide.dataset.announcement;
+    if (!started && index > 0) {
+      started = true;
+      track("start");
+    }
+    if (!completed && index === last) {
+      completed = true;
+      track("complete");
+    }
+  }
+
+  function advance() {
+    show(index === slides.length - 1 ? 0 : index + 1);
+  }
+
+  back.addEventListener("click", () => {
+    show(index - 1);
+    if (back.disabled) next.focus({ preventScroll: true });
+  });
+  next.addEventListener("click", advance);
+  stage.addEventListener("click", () => {
+    stage.focus({ preventScroll: true });
+    advance();
+  });
+  player.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const space = event.key === " ";
+    if (space && event.target.closest("button")) return; // native button activation
+    if (event.key === "ArrowRight" || space || event.key === "ArrowLeft") {
+      event.preventDefault();
+      if (event.repeat) return;
+      if (event.key === "ArrowLeft") {
+        show(index - 1);
+        if (back.disabled && event.target === back) next.focus({ preventScroll: true });
+      } else {
+        advance();
+      }
+    }
+  });
+
+  fullscreen.addEventListener("click", async () => {
+    try {
+      if (document.fullscreenElement === player) {
+        await document.exitFullscreen();
+      } else {
+        await player.requestFullscreen();
+        stage.focus({ preventScroll: true });
+      }
+    } catch {
+      announcement.textContent = "Fullscreen unavailable. Try expanding your browser window.";
+    }
+  });
+  document.addEventListener("fullscreenchange", () => {
+    fullscreen.textContent = document.fullscreenElement === player ? "Exit fullscreen" : "Fullscreen";
+  });
+
+  if (!document.fullscreenEnabled || !player.requestFullscreen) {
+    fullscreen.disabled = true;
+    fullscreen.title = "Fullscreen is unavailable in this browser.";
+  }
+  toolbar.hidden = false;
+})();

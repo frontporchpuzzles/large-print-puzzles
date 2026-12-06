@@ -38,4 +38,9 @@
   document.addEventListener("fpp:video-play", (event) => {
     send("video_play", { video_id: event.detail });
   });
+  for (const action of ["start", "complete"]) {
+    document.addEventListener("fpp:tv-round-" + action, (event) => {
+      send("tv_round_" + action, { round_id: event.detail });
+    });
+  }
 })();
