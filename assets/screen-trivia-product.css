@@ -1,3 +1,14 @@
+.screen-offer {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.75fr);
+  align-items: start;
+  gap: 1.25rem;
+  margin-block: 1.25rem 2rem;
+}
+.screen-offer .buy-box { margin: 0; }
+.screen-proof h2 { margin-top: 0; }
+.screen-preview.screen-proof-key { margin-top: .75rem; max-width: 32rem; }
+.screen-proof p { margin-top: .35rem; }
 .screen-previews {
   display: grid;
   gap: 1.5rem;
@@ -8,6 +19,12 @@
 .screen-preview-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 .screen-preview img { display: block; width: 100%; height: auto; }
 .screen-preview-host { max-width: 19rem; }
+@media (max-width: 800px) {
+  .screen-offer { grid-template-columns: minmax(0, 1fr); }
+  .screen-offer .buy-box { display: contents; }
+  .screen-buy-actions .btn { font-size: 1.05rem; }
+  .screen-proof { grid-row: 2; }
+}
 @media (max-width: 580px) {
   .screen-preview-pair { grid-template-columns: minmax(0, 1fr); }
 }

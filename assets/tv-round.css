@@ -21,6 +21,7 @@
 }
 
 .tv-player [hidden] { display: none; }
+.tv-host-key a { display: inline-flex; align-items: center; min-height: 44px; }
 .tv-stage {
   flex: 1;
   display: grid;
@@ -51,6 +52,19 @@
 .tv-cover { text-align: center; }
 .tv-cover h2 { font-size: clamp(2.25rem, min(6.7cqw, 12cqh), 8rem); }
 .tv-cover p:not(.tv-label) { font-size: clamp(1.125rem, min(3cqw, 5cqh), 3rem); }
+.tv-finish a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45em .8em;
+  border-radius: .4rem;
+  background: #ffe29f;
+  color: #101d28;
+  font-size: clamp(1rem, min(3cqw, 4cqh), 2rem);
+  font-weight: 750;
+}
+.tv-finish a:focus-visible { outline-color: #101d28; }
+.tv-stage:has(.tv-finish:not([hidden])) { cursor: default; }
 .tv-choices {
   display: grid;
   gap: clamp(.4rem, 1.4cqh, 1rem);
@@ -93,7 +107,7 @@
   justify-content: center;
   gap: .45rem;
   padding: .6rem;
-  border-top: 1px solid #496277;
+  border-bottom: 1px solid #496277;
 }
 .tv-toolbar button {
   color: #fffaf2;

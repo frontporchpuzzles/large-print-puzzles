@@ -49,14 +49,15 @@
     if (back.disabled) next.focus({ preventScroll: true });
   });
   next.addEventListener("click", advance);
-  stage.addEventListener("click", () => {
+  stage.addEventListener("click", (event) => {
+    if (event.target.closest("a") || index === slides.length - 1) return;
     stage.focus({ preventScroll: true });
     advance();
   });
   player.addEventListener("keydown", (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const space = event.key === " ";
-    if (space && event.target.closest("button")) return; // native button activation
+    if (event.target.closest("a") || (space && event.target.closest("button"))) return;
     if (event.key === "ArrowRight" || space || event.key === "ArrowLeft") {
       event.preventDefault();
       if (event.repeat) return;
