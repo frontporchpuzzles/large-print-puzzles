@@ -7,12 +7,47 @@
     }
   }
 
+  const previewLinks = document.querySelectorAll("[data-tv-preview]");
+  const storeLink = document.querySelector("[data-tv-store-links]");
+  if (previewLinks.length || storeLink) {
+    const query = new URLSearchParams(window.location.search);
+    const keys = ["utm_source", "utm_medium", "utm_campaign"];
+    const tags = keys.map((key) => query.getAll(key));
+    const matches = (source, medium) => [source, medium, "free_tv_round"].every(
+      (value, i) => tags[i].length === 1 && tags[i][0] === value
+    );
+    let route;
+    let carried = new URLSearchParams();
+    if (tags.flat().some((value) => value === "autarch_qa" || value === "internal_test")) {
+      route = "qa";
+      carried = new URLSearchParams("utm_source=autarch_qa&utm_medium=internal_test&utm_campaign=free_tv_round");
+    } else if (matches("youtube", "channel_link")) {
+      route = "youtube";
+      keys.forEach((key, i) => carried.set(key, tags[i][0]));
+    } else if (tags.some((values) => values.length)) {
+      carried.set("tv_route", "unmatched");
+    }
+
+    for (const link of previewLinks) {
+      if (!carried.size) break;
+      const url = new URL(link.href);
+      carried.forEach((value, key) => url.searchParams.set(key, value));
+      link.href = url.href;
+    }
+    if (storeLink && route) {
+      const links = JSON.parse(storeLink.dataset.tvStoreLinks);
+      if (links[route]) storeLink.href = links[route];
+    }
+  }
+
   function trackLink(event) {
     const link = event.target.closest?.("a[href]");
     if (!link || (event.type === "auxclick" && event.button !== 1)) return;
     const url = new URL(link.href);
     const extension = url.pathname.match(/\.(pdf|pptx)$/i)?.[1].toLowerCase();
-    if (/^https?:$/.test(url.protocol) &&
+    if (link.hasAttribute("data-tv-preview")) {
+      send("tv_round_preview_click", { round_id: "classic-mix" });
+    } else if (/^https?:$/.test(url.protocol) &&
         (extension === "pdf" || (extension === "pptx" && link.dataset.downloadSlug))) {
       const fileName = url.pathname.split("/").pop();
       url.search = url.hash = url.username = url.password = "";
