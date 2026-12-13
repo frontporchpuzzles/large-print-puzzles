@@ -13,16 +13,18 @@
     const query = new URLSearchParams(window.location.search);
     const keys = ["utm_source", "utm_medium", "utm_campaign"];
     const tags = keys.map((key) => query.getAll(key));
-    const matches = (source, medium) => [source, medium, "free_tv_round"].every(
-      (value, i) => tags[i].length === 1 && tags[i][0] === value
-    );
+    const [source, medium, campaign] = tags.map(([value]) => value);
+    const singleTriplet = tags.every((values) => values.length === 1);
+    const isVideo = singleTriplet && source === "youtube" && medium === "video" &&
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(campaign);
     let route;
     let carried = new URLSearchParams();
     if (tags.flat().some((value) => value === "autarch_qa" || value === "internal_test")) {
       route = "qa";
       carried = new URLSearchParams("utm_source=autarch_qa&utm_medium=internal_test&utm_campaign=free_tv_round");
-    } else if (matches("youtube", "channel_link")) {
-      route = "youtube";
+    } else if (singleTriplet && source === "youtube" &&
+        ((medium === "channel_link" && campaign === "free_tv_round") || isVideo)) {
+      if (!isVideo) route = "youtube";
       keys.forEach((key, i) => carried.set(key, tags[i][0]));
     } else if (tags.some((values) => values.length)) {
       carried.set("tv_route", "unmatched");
@@ -37,6 +39,10 @@
     if (storeLink && route) {
       const links = JSON.parse(storeLink.dataset.tvStoreLinks);
       if (links[route]) storeLink.href = links[route];
+    } else if (storeLink && isVideo) {
+      const url = new URL(storeLink.href);
+      carried.forEach((value, key) => url.searchParams.set(key, value));
+      storeLink.href = url.href;
     }
   }
 
