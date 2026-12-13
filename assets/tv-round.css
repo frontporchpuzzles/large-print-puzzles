@@ -72,9 +72,15 @@
   scroll-margin-block: .75rem;
 }
 
-.tv-player.is-finished .tv-stage { padding: clamp(1rem, 4cqw, 3rem); }
+.tv-player.is-finished .tv-stage {
+  flex: 1 0 auto;
+  padding: clamp(.75rem, 2cqw, 1.75rem);
+}
+
+.tv-player:fullscreen.is-finished { overflow-y: auto; }
 
 .tv-player.is-finished .tv-toolbar {
+  flex-shrink: 0;
   border-top: 1px solid #496277;
   border-bottom: 0;
 }
@@ -88,8 +94,7 @@
 
 .tv-finish-summary {
   display: grid;
-  align-items: center;
-  gap: clamp(1rem, 3cqw, 2.5rem);
+  gap: clamp(.75rem, 1.6cqw, 1.4rem);
   max-width: 66rem;
 }
 
@@ -100,7 +105,8 @@
 
 .tv-finish-summary h3 {
   color: inherit;
-  font: 750 clamp(1.25rem, 2.8cqw, 2.25rem)/1.15 system-ui, sans-serif;
+  grid-area: title;
+  font: 750 clamp(1.125rem, 2.2cqw, 1.75rem)/1.15 system-ui, sans-serif;
   margin: 0;
 }
 
@@ -111,29 +117,60 @@
 }
 
 .tv-finish-offer {
-  padding: clamp(.85rem, 2cqw, 1.5rem);
+  display: grid;
+  grid-template-areas: "title" "proof" "details";
+  gap: .75rem;
+  padding-block: .85rem;
   border: 1px solid #496277;
   border-radius: .6rem;
   background: #1b3143;
 }
 
-.tv-finish-offer a {
-  margin-top: .75rem;
-  font-size: clamp(1rem, 1.9cqw, 1.3rem);
+.tv-finish-offer h3,
+.tv-finish-details { padding-inline: .85rem; }
+
+.tv-finish-proof {
+  grid-area: proof;
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: center;
 }
 
-@container (min-width: 42rem) {
-  .tv-finish-summary { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.tv-finish-details { grid-area: details; }
+.tv-finish-details p {
+  margin: 0 0 .6rem;
+  font-size: clamp(.9375rem, 1.55cqw, 1.125rem);
+  line-height: 1.35;
 }
 
-@media (max-height: 520px) and (orientation: landscape) {
-  .tv-player:fullscreen.is-finished .tv-stage { padding-block: .35rem; }
-  .tv-player:fullscreen .tv-finish-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .75rem;
+.tv-finish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .65rem;
+}
+
+.tv-finish-actions a { font-size: clamp(.9375rem, 1.5cqw, 1.125rem); }
+.tv-finish-actions .tv-finish-preview {
+  padding-inline: .15rem;
+  background: transparent;
+  color: inherit;
+  font-weight: 650;
+}
+.tv-finish-actions .tv-finish-preview:focus-visible { outline-color: #fff; }
+
+@container (min-width: 40rem) {
+  .tv-finish-offer {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "proof title" "proof details";
+    column-gap: clamp(1rem, 2cqw, 1.6rem);
+    padding: clamp(.85rem, 1.5cqw, 1.25rem);
   }
-  .tv-player:fullscreen .tv-finish-summary h2 { font-size: clamp(1.4rem, 8cqh, 2.7rem); }
-  .tv-player:fullscreen .tv-finish-offer { padding: .65rem; }
+  .tv-finish-offer h3,
+  .tv-finish-details { padding-inline: 0; }
+  .tv-finish-proof { border-radius: .35rem; }
 }
 .tv-choices {
   display: grid;
