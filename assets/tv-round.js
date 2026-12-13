@@ -8,6 +8,7 @@
   const next = player.querySelector("[data-tv-next]");
   const fullscreen = player.querySelector("[data-tv-fullscreen]");
   const toolbar = player.querySelector(".tv-toolbar");
+  const finishHeading = stage.querySelector(".tv-finish-summary h2");
   const announcement = player.querySelector("[role=status]");
   let index = 0;
   let started = false;
@@ -17,6 +18,12 @@
     document.dispatchEvent(new CustomEvent("fpp:tv-round-" + action, {
       detail: player.dataset.tvRound,
     }));
+  }
+
+  function keepFinishVisible() {
+    if (!document.fullscreenElement && player.classList.contains("is-finished")) {
+      player.scrollIntoView({ block: "nearest" });
+    }
   }
 
   function show(target) {
@@ -29,6 +36,17 @@
     back.disabled = index === 0;
     next.textContent = index === 0 ? "Start round" : index === last ? "Play again" :
       index === last - 1 ? "Finish round" : index % 2 ? "Reveal answer" : "Next question";
+    if (finishHeading && index === last) {
+      player.classList.add("is-finished");
+      stage.after(toolbar);
+      finishHeading.focus({ preventScroll: true });
+      keepFinishVisible();
+    } else if (player.classList.contains("is-finished")) {
+      player.classList.remove("is-finished");
+      stage.before(toolbar);
+      next.focus({ preventScroll: true });
+      toolbar.scrollIntoView({ block: "nearest" });
+    }
     announcement.textContent = slide.dataset.announcement;
     if (!started && index > 0) {
       started = true;
@@ -84,6 +102,7 @@
   });
   document.addEventListener("fullscreenchange", () => {
     fullscreen.textContent = document.fullscreenElement === player ? "Exit fullscreen" : "Fullscreen";
+    if (!document.fullscreenElement) requestAnimationFrame(keepFinishVisible);
   });
 
   if (!document.fullscreenEnabled || !player.requestFullscreen) {

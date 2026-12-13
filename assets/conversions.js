@@ -7,6 +7,29 @@
     }
   }
 
+  function sendTvLink(event, link, name, params) {
+    const sameTab = event.type === "click" && event.button === 0 &&
+      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+      (!link.target || link.target.toLowerCase() === "_self") && !link.hasAttribute("download");
+    if (!sameTab || event.defaultPrevented || typeof window.gtag !== "function") {
+      send(name, params);
+      return;
+    }
+
+    // Give GA4 a chance to dispatch before the customer leaves this page.
+    // A blocked or slow tag must not keep the link from opening.
+    event.preventDefault();
+    const destination = link.href;
+    let timer = window.setTimeout(navigate, 500);
+    function navigate() {
+      if (!timer) return;
+      window.clearTimeout(timer);
+      timer = null;
+      window.location.assign(destination);
+    }
+    send(name, { ...params, event_callback: navigate, event_timeout: 500 });
+  }
+
   const previewLinks = document.querySelectorAll("[data-tv-preview]");
   const storeLink = document.querySelector("[data-tv-store-links]");
   if (previewLinks.length || storeLink) {
@@ -52,7 +75,7 @@
     const url = new URL(link.href);
     const extension = url.pathname.match(/\.(pdf|pptx)$/i)?.[1].toLowerCase();
     if (link.hasAttribute("data-tv-preview")) {
-      send("tv_round_preview_click", { round_id: "classic-mix" });
+      sendTvLink(event, link, "tv_round_preview_click", { round_id: "classic-mix" });
     } else if (/^https?:$/.test(url.protocol) &&
         (extension === "pdf" || (extension === "pptx" && link.dataset.downloadSlug))) {
       const fileName = url.pathname.split("/").pop();
@@ -67,13 +90,18 @@
     } else if (link.dataset.packSlug) {
       const itemId = link.dataset.packSlug;
       const value = Number(link.dataset.packPrice);
-      send("begin_checkout", {
+      const params = {
         item_id: itemId,
         product_slug: itemId,
         value,
         currency: "USD",
         items: [{ item_id: itemId, price: value, quantity: 1 }],
-      });
+      };
+      if (link === storeLink) {
+        sendTvLink(event, link, "begin_checkout", params);
+      } else {
+        send("begin_checkout", params);
+      }
     }
   }
 
