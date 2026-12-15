@@ -12,6 +12,8 @@
 window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
 gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'});
+// Automated page loads (our own checks) are not counted unless they carry the test tag.
+if ((navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent)) && !/autarch_qa|internal_test/.test(location.search)) window['ga-disable-G-HYVMDYVLX8'] = true;
 gtag('js', new Date());
 gtag('config', 'G-HYVMDYVLX8', {
   allow_google_signals: false,
