@@ -73,11 +73,11 @@
     const link = event.target.closest?.("a[href]");
     if (!link || (event.type === "auxclick" && event.button !== 1)) return;
     const url = new URL(link.href);
-    const extension = url.pathname.match(/\.(pdf|pptx)$/i)?.[1].toLowerCase();
+    const extension = url.pathname.match(/\.(pdf|pptx|xlsx|zip)$/i)?.[1].toLowerCase();
     if (link.hasAttribute("data-tv-preview")) {
       sendTvLink(event, link, "tv_round_preview_click", { round_id: "classic-mix" });
     } else if (/^https?:$/.test(url.protocol) &&
-        (extension === "pdf" || (extension === "pptx" && link.dataset.downloadSlug))) {
+        (extension === "pdf" || (extension && link.dataset.downloadSlug))) {
       const fileName = url.pathname.split("/").pop();
       url.search = url.hash = url.username = url.password = "";
       send("file_download", {
