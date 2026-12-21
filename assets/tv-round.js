@@ -10,6 +10,7 @@
   const toolbar = player.querySelector(".tv-toolbar");
   const finishHeading = stage.querySelector(".tv-finish-summary h2");
   const announcement = player.querySelector("[role=status]");
+  const firstQuestion = player.hasAttribute("data-tv-first-question");
   let index = 0;
   let started = false;
   let completed = false;
@@ -34,8 +35,9 @@
     const slide = slides[index];
     const last = slides.length - 1;
     back.disabled = index === 0;
-    next.textContent = index === 0 ? "Start round" : index === last ? "Play again" :
-      index === last - 1 ? "Finish round" : index % 2 ? "Reveal answer" : "Next question";
+    next.textContent = index === last ? "Play again" : index === last - 1 ? "Finish round" :
+      index === 0 && !firstQuestion ? "Start round" :
+      (index + Number(firstQuestion)) % 2 ? "Reveal answer" : "Next question";
     if (finishHeading && index === last) {
       player.classList.add("is-finished");
       stage.after(toolbar);

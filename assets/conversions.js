@@ -32,6 +32,10 @@
 
   const previewLinks = document.querySelectorAll("[data-tv-preview]");
   const storeLink = document.querySelector("[data-tv-store-links]");
+  const tvPlayer = document.querySelector("[data-tv-round]");
+  const fromRound = new URLSearchParams(window.location.search).getAll("tv_round");
+  const tvRound = tvPlayer?.dataset.tvRound ||
+    (fromRound.length === 1 && ["classic-tv-stars", "classic-mix"].includes(fromRound[0]) ? fromRound[0] : null);
   if (previewLinks.length || storeLink) {
     const query = new URLSearchParams(window.location.search);
     const keys = ["utm_source", "utm_medium", "utm_campaign"];
@@ -75,7 +79,7 @@
     const url = new URL(link.href);
     const extension = url.pathname.match(/\.(pdf|pptx|xlsx|zip)$/i)?.[1].toLowerCase();
     if (link.hasAttribute("data-tv-preview")) {
-      sendTvLink(event, link, "tv_round_preview_click", { round_id: "classic-mix" });
+      sendTvLink(event, link, "tv_round_preview_click", { round_id: tvRound || "classic-mix" });
     } else if (/^https?:$/.test(url.protocol) &&
         (extension === "pdf" || (extension && link.dataset.downloadSlug))) {
       const fileName = url.pathname.split("/").pop();
@@ -96,6 +100,7 @@
         value,
         currency: "USD",
         items: [{ item_id: itemId, price: value, quantity: 1 }],
+        ...(storeLink === link && tvRound && { round_id: tvRound }),
       };
       if (link === storeLink) {
         sendTvLink(event, link, "begin_checkout", params);
