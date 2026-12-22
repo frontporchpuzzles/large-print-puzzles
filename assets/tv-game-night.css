@@ -1,0 +1,48 @@
+/* Classic TV Game Night: the deck page and its free sample. */
+.tvn-top { max-width: 44rem; margin: 0 auto; }
+.tvn-top h1 { margin-bottom: .25rem; }
+.tvn-top .lede { margin-bottom: .8rem; }
+.tvn-cover { display: block; width: 100%; height: auto; border-radius: 10px; }
+.tvn-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .9rem; }
+.tvn-actions .btn { flex: 1 1 15rem; }
+.tvn-season { font-weight: 700; margin-top: .8rem; }
+/* Wide screens: the cover and the two buttons sit side by side, so both show without scrolling. */
+@media (min-width: 52rem) {
+  .tvn-top { max-width: none; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: 1.5rem; align-content: start; align-items: start; }
+  .tvn-top h1, .tvn-top .lede { grid-column: 1 / -1; max-width: none; }
+  .tvn-cover { grid-column: 1; grid-row: 3 / span 3; }
+  .tvn-top .tvn-actions, .tvn-top .btn-note, .tvn-top .tvn-season { grid-column: 2; }
+  .tvn-top .tvn-actions { flex-direction: column; margin-top: 0; }
+  .tvn-top .tvn-actions .btn { flex: 0 0 auto; width: 100%; }
+}
+.tvn-rounds li { margin-bottom: .55rem; }
+.tvn-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.tvn-shots figure { margin: 0; }
+.tvn-shots img { display: block; width: 100%; height: auto; }
+.tvn-shots figcaption { margin-top: .35rem; }
+.tvn-again { margin-top: 1.4rem; }
+@media (max-width: 40rem) {
+  .tvn-shots { grid-template-columns: minmax(0, 1fr); }
+  .tvn-top h1 { margin-top: .4rem; }
+}
+
+/* Free sample: a slim bar with the way back and the way to the shop, the game below it. */
+.tvn-play { margin: 0; }
+.tvn-play-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .35rem .6rem; background: #fffdf7; border-bottom: 3px solid #f4b942; }
+.tvn-play-bar a { font-size: 1rem; white-space: nowrap; }
+.tvn-play-bar .btn { display: inline-block; width: auto; min-height: 44px; padding: .4em .7em; font-size: 1rem; }
+.tvn-play-bar .tvn-back { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.tvn-play h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tvn-play main { padding: 0; height: calc(100vh - 57px); height: calc(100dvh - 57px); background: #0c1a20; }
+.tvn-play iframe { display: block; width: 100%; height: 100%; border: 0; }
+.tvn-play-bar { box-sizing: border-box; height: 57px; }
+@media (max-width: 24rem) {
+  .tvn-play-bar { gap: .35rem; padding: .35rem .4rem; }
+  .tvn-play-bar a, .tvn-play-bar .btn { font-size: .9rem; }
+  .tvn-play-bar .btn { padding: .4em .5em; }
+}
+@media (max-width: 21rem) {
+  .tvn-play-bar a, .tvn-play-bar .btn { font-size: .84rem; }
+  .tvn-play-bar .btn { padding: .4em .35em; }
+}
+.tvn-play-foot { padding: .5rem .8rem 1rem; font-size: .9rem; }
