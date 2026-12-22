@@ -1,0 +1,308 @@
+.tvg {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-block: .85rem 1.25rem;
+  color: #fffaf2;
+  background: #101d28;
+  border: 1px solid #314659;
+  border-radius: .9rem;
+  font-family: system-ui, sans-serif;
+  scroll-margin-top: 4px;
+}
+.tvg [hidden] { display: none; }
+.tvg-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem clamp(.75rem, 4vw, 3rem) .85rem;
+}
+.tvg-card { width: 100%; max-width: 56rem; margin-inline: auto; }
+
+.tvg-card .tvg-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 .5rem;
+  color: #ffdb96;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 750;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.tvg-score { white-space: nowrap; }
+
+.tvg .tvg-card h2 {
+  margin: 0;
+  color: inherit;
+  font: 750 clamp(1.55rem, 3.6vw, 2.6rem)/1.15 system-ui, sans-serif;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.tvg .tvg-choices {
+  display: grid;
+  gap: .5rem;
+  margin: .85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tvg .tvg-choices li { margin: 0; }
+.tvg-choice {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  width: 100%;
+  min-height: 56px;
+  padding: .3em .6em;
+  color: #fffaf2;
+  background: #1b3143;
+  border: 2px solid #6f879b;
+  border-radius: .5rem;
+  font: 700 clamp(1.35rem, 2.6vw, 1.9rem)/1.2 system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+@media (hover: hover) {
+  .tvg-choice:not([aria-disabled]):hover { border-color: #ffdb96; background: #24415a; }
+}
+.tvg-letter { flex: 0 0 1em; color: #ffdb96; }
+.tvg-mark { margin-left: auto; min-width: 1em; text-align: right; }
+.tvg-choice[aria-disabled] { cursor: default; }
+.tvg-choice.tvg-right { color: #101d28; background: #ffe29f; border-color: #ffe29f; }
+.tvg-right .tvg-letter { color: inherit; }
+.tvg-choice.tvg-wrong { background: #4a2530; border-color: #ff9d8a; }
+.tvg-choice.tvg-other { border-color: #3a5063; color: #b9c6d1; }
+
+/* The space is held before the reveal, so the buttons don't jump. */
+.tvg-after { margin-top: .7rem; }
+.tvg-card:not(.is-revealed) .tvg-after { visibility: hidden; }
+.tvg-card .tvg-verdict {
+  margin: 0;
+  color: #ffdb96;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.tvg-card .tvg-note {
+  margin: .25rem 0 0;
+  font-size: clamp(1.125rem, 1.8vw, 1.4rem);
+  line-height: 1.35;
+}
+
+.tvg-bar {
+  display: flex;
+  gap: .5rem;
+  padding: .6rem;
+  border-top: 1px solid #496277;
+}
+.tvg-bar button {
+  min-height: 52px;
+  padding: .35em .7em;
+  color: #fffaf2;
+  background: #1b3143;
+  border: 1px solid #8498a8;
+  border-radius: .5rem;
+  font: 700 1rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tvg-bar button:disabled { opacity: .45; cursor: default; }
+.tvg-bar .tvg-next {
+  flex: 1;
+  border: 2px solid #ffe29f;
+  font-size: 1.25rem;
+}
+.tvg-bar .tvg-next.is-go { color: #101d28; background: #ffe29f; }
+.tvg-bar [data-tv-fullscreen] { margin-left: auto; }
+
+.tvg-end { text-align: center; }
+.tvg .tvg-end h2 { font-size: clamp(1.5rem, 3.2vw, 2.25rem); }
+.tvg-end .tvg-result {
+  text-wrap: balance;
+  margin: .5rem 0 0;
+  color: #ffdb96;
+  font-size: clamp(1.75rem, 4.2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.tvg-end .tvg-split,
+.tvg-end .tvg-remark,
+.tvg-end .tvg-pass,
+.tvg-end .tvg-teaser {
+  margin: .4rem 0 0;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.35;
+}
+.tvg-end p:empty { display: none; }
+
+/* Play on, or host it: two buttons of one size and one look. */
+.tvg-forks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .7rem;
+  width: min(100%, 30rem);
+  margin: 1rem auto 0;
+}
+.tvg-fork,
+.tvg-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .15rem;
+  min-height: 76px;
+  padding: .5em .8em;
+  color: #101d28;
+  background: #ffe29f;
+  border: 0;
+  border-radius: .6rem;
+  font: 800 clamp(1.25rem, 2.2vw, 1.5rem)/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tvg-fork span { font-size: 1.0625rem; font-weight: 600; }
+.tvg-start { width: min(100%, 30rem); margin: 1rem auto 0; }
+
+.tvg-host ol { margin: .8rem auto 0; max-width: 34rem; padding-left: 1.4em; text-align: left; }
+.tvg-host li { margin: .45rem 0 0; font-size: clamp(1.125rem, 1.8vw, 1.35rem); line-height: 1.4; }
+.tvg-host .tvg-key a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .4rem;
+  color: #fffaf2;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.tvg-host .tvg-key { margin: 0; }
+.tvg-offer {
+  margin-top: 1.25rem;
+  padding: .9rem 1rem 1rem;
+  border: 1px solid #496277;
+  border-radius: .6rem;
+  background: #1b3143;
+  text-align: left;
+}
+.tvg .tvg-offer h3 {
+  margin: 0;
+  color: inherit;
+  font: 750 clamp(1.2rem, 2.2vw, 1.5rem)/1.2 system-ui, sans-serif;
+}
+.tvg-offer p { margin: .45rem 0 0; font-size: 1.0625rem; line-height: 1.4; }
+.tvg-offer p:first-child { margin: 0; }
+.tvg-offer p a { color: #fffaf2; }
+.tvg-offer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin-top: .6rem;
+}
+.tvg-offer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fffaf2;
+  font-weight: 700;
+}
+
+.tvg :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.tvg h2:focus { outline: none; }
+.tvg-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.tv-host-key a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* A laptop or desktop window that isn't tall: the answer must fit without scrolling. */
+@media (min-width: 45rem) and (min-height: 521px) and (max-height: 860px) {
+  main:has(> .tvg) :is(h1, .lede) { margin-block: .25rem; }
+  main:has(> .tvg) h1 { font-size: 1.75rem; }
+  main:has(> .tvg) .breadcrumbs { display: none; }
+  .tvg { margin-top: .4rem; }
+  .tvg-stage { padding-block: .6rem .5rem; }
+  .tvg-card .tvg-head { margin-bottom: .25rem; }
+  .tvg .tvg-card:not(.tvg-end) h2 { font-size: 1.75rem; }
+  .tvg .tvg-choices { margin-top: .5rem; gap: .35rem; }
+  .tvg-choice { min-height: 48px; padding-block: .15em; font-size: 1.45rem; }
+  .tvg-after { margin-top: .4rem; }
+  .tvg-card .tvg-verdict { font-size: 1.3rem; }
+  .tvg-card .tvg-note { font-size: 1.15rem; }
+  .tvg-bar { padding: .4rem; }
+  .tvg-bar button { min-height: 46px; }
+}
+
+@media (max-width: 30rem) {
+  main:has(> .tvg) :is(h1, .lede) { margin-block: .3rem; }
+  main:has(> .tvg) .lede { font-size: 1.125rem; line-height: 1.35; }
+  main:has(> .tvg) .breadcrumbs { display: none; }
+  main:has(> .tvg) h1 { font-size: clamp(1.45rem, 7vw, 1.75rem); }
+  .tvg-stage { padding-block: .75rem .6rem; }
+  .tvg-card .tvg-head { font-size: .95rem; letter-spacing: .03em; }
+  .tvg .tvg-card:not(.tvg-end) h2 { font-size: 1.5rem; }
+  .tvg .tvg-choices { margin-top: .65rem; gap: .4rem; }
+  .tvg-choice { min-height: 52px; font-size: 1.3rem; }
+  .tvg-after { margin-top: .5rem; }
+  .tvg-bar { padding: .5rem; gap: .4rem; }
+  .tvg-bar button { padding-inline: .55em; }
+  .tvg-bar .tvg-next { font-size: 1.2rem; }
+  .tvg-fork, .tvg-start { font-size: 1.25rem; }
+}
+
+/* Full screen is no use on an upright phone, and the big button needs the room. */
+@media (max-width: 30rem) and (orientation: portrait) {
+  .tvg-bar [data-tv-fullscreen] { display: none; }
+}
+
+/* A TV or projector: type a room can read, everything on one screen. */
+.tvg:fullscreen {
+  height: 100%;
+  margin: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+}
+.tvg:fullscreen .tvg-stage { justify-content: safe center; min-height: 0; padding-block: 2vh; }
+.tvg:fullscreen .tvg-card { max-width: min(92vw, 170vh); }
+.tvg:fullscreen .tvg-card .tvg-head { font-size: clamp(.9rem, 3.2vh, 2.4rem); }
+.tvg:fullscreen .tvg-card h2 { font-size: clamp(1.4rem, min(7vh, 5vw), 6rem); }
+.tvg:fullscreen .tvg-choices { margin-top: 2.5vh; gap: 1.4vh; }
+.tvg:fullscreen .tvg-choice { min-height: 0; padding-block: .18em; font-size: clamp(1.2rem, min(5.8vh, 4vw), 4.4rem); }
+.tvg:fullscreen .tvg-after { margin-top: 2vh; }
+.tvg:fullscreen .tvg-verdict { font-size: clamp(1.15rem, min(4.6vh, 3.2vw), 3.6rem); }
+.tvg:fullscreen .tvg-note { font-size: clamp(1.05rem, min(3.8vh, 2.8vw), 3rem); }
+.tvg:fullscreen .tvg-bar { flex-shrink: 0; }
+.tvg:fullscreen .tvg-result { font-size: clamp(1.6rem, 8vh, 6rem); }
+.tvg:fullscreen .tvg-end :is(.tvg-split, .tvg-remark, .tvg-pass, .tvg-teaser) { font-size: clamp(1.1rem, 3.8vh, 2.8rem); }
+.tvg:fullscreen .tvg-forks { width: min(100%, 80vw); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2vw; }
+.tvg:fullscreen .tvg-fork,
+.tvg:fullscreen .tvg-start { font-size: clamp(1.2rem, min(4.2vh, 2.6vw), 3rem); }
+.tvg:fullscreen .tvg-fork span { font-size: clamp(1rem, min(2.8vh, 1.8vw), 2rem); }
+.tvg:fullscreen .tvg-host li { font-size: clamp(1.1rem, 3.4vh, 2.4rem); max-width: none; }
+.tvg:fullscreen .tvg-host ol { max-width: 70vw; }
+.tvg:fullscreen .tvg-offer { display: none; }
+
+/* A phone on its side: three choices in a row. */
+@media (max-height: 520px) and (orientation: landscape) {
+  main:has(> .tvg) h1 { margin-block: .2rem; font-size: 1.35rem; }
+  main:has(> .tvg) :is(.lede, .breadcrumbs) { display: none; }
+  .tvg { margin-top: .25rem; }
+  .tvg-stage { padding-block: .4rem; }
+  .tvg-card .tvg-head { margin-bottom: .15rem; }
+  .tvg .tvg-card h2 { font-size: 1.3rem; }
+  .tvg .tvg-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: .4rem; gap: .4rem; }
+  .tvg-choice { min-height: 48px; padding-block: .1em; font-size: 1.1rem; }
+  .tvg-after { margin-top: .3rem; }
+  .tvg-card .tvg-verdict { font-size: 1.15rem; }
+  .tvg-card .tvg-note { margin-top: .1rem; font-size: 1.05rem; }
+  .tvg-bar { padding: .3rem; }
+  .tvg-bar button { min-height: 44px; }
+  .tvg-end .tvg-result { margin-top: .2rem; font-size: 1.5rem; }
+  .tvg-end :is(.tvg-split, .tvg-remark, .tvg-pass, .tvg-teaser) { margin-top: .2rem; font-size: 1.05rem; }
+  .tvg-forks { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; margin-top: .5rem; }
+  .tvg-fork { min-height: 60px; font-size: 1.15rem; }
+}

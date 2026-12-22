@@ -118,9 +118,19 @@
   document.addEventListener("fpp:video-play", (event) => {
     send("video_play", { video_id: event.detail });
   });
-  for (const action of ["start", "complete"]) {
-    document.addEventListener("fpp:tv-round-" + action, (event) => {
-      send("tv_round_" + action, { round_id: event.detail });
+  const roundEvents = {
+    "start": "tv_round_start",
+    "complete": "tv_round_complete",
+    "2-start": "tv_round2_start",
+    "2-complete": "tv_round2_complete",
+    "again": "tv_round_again",
+    "alone": "tv_round_alone",
+    "host": "tv_round_host",
+    "host-end": "tv_round_host_after",
+  };
+  for (const [signal, name] of Object.entries(roundEvents)) {
+    document.addEventListener("fpp:tv-round-" + signal, (event) => {
+      send(name, { round_id: event.detail });
     });
   }
 })();
