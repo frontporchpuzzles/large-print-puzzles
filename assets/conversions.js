@@ -7,7 +7,7 @@
     }
   }
 
-  function sendTvLink(event, link, name, params) {
+  function sendBeforeFollowing(event, link, name, params) {
     const sameTab = event.type === "click" && event.button === 0 &&
       !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
       (!link.target || link.target.toLowerCase() === "_self") && !link.hasAttribute("download");
@@ -73,13 +73,33 @@
     }
   }
 
+  const entryButtons = document.querySelectorAll("[data-entry-offer]");
+  if (entryButtons.length && typeof IntersectionObserver === "function") {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, intersectionRatio } of entries) {
+        if (intersectionRatio < 0.5) continue;
+        send("entry_offer_view", {
+          offer_id: target.dataset.entryOffer,
+          product_slug: target.dataset.packSlug,
+        });
+        observer.unobserve(target);
+      }
+    }, { threshold: 0.5 });
+    entryButtons.forEach((button) => observer.observe(button));
+  }
+
   function trackLink(event) {
     const link = event.target.closest?.("a[href]");
     if (!link || (event.type === "auxclick" && event.button !== 1)) return;
     const url = new URL(link.href);
     const extension = url.pathname.match(/\.(pdf|pptx|xlsx|zip)$/i)?.[1].toLowerCase();
     if (link.hasAttribute("data-tv-preview")) {
-      sendTvLink(event, link, "tv_round_preview_click", { round_id: tvRound || "classic-mix" });
+      sendBeforeFollowing(event, link, "tv_round_preview_click", { round_id: tvRound || "classic-mix" });
+    } else if (link.dataset.entryPreview) {
+      sendBeforeFollowing(event, link, "entry_offer_preview", {
+        offer_id: link.dataset.entryPreview,
+        product_slug: link.dataset.productSlug,
+      });
     } else if (/^https?:$/.test(url.protocol) &&
         (extension === "pdf" || (extension && link.dataset.downloadSlug))) {
       const fileName = url.pathname.split("/").pop();
@@ -101,9 +121,10 @@
         currency: "USD",
         items: [{ item_id: itemId, price: value, quantity: 1 }],
         ...(storeLink === link && tvRound && { round_id: tvRound }),
+        ...(link.dataset.entryOffer && { offer_id: link.dataset.entryOffer }),
       };
-      if (link === storeLink) {
-        sendTvLink(event, link, "begin_checkout", params);
+      if (link === storeLink || link.dataset.entryOffer) {
+        sendBeforeFollowing(event, link, "begin_checkout", params);
       } else {
         send("begin_checkout", params);
       }
