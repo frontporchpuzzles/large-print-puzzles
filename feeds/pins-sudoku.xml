@@ -38,14 +38,6 @@
       <guid isPermaLink="false">urn:fpp:pin:pins/printables/sudoku-4x4-1-wave2.jpg</guid>
     </item>
     <item>
-      <title>Sudoku in three sizes, all in large print</title>
-      <description>See the mini, six-square and classic layouts side by side. There are twenty puzzles per size, with solutions at the back.</description>
-      <link>https://frontporchpuzzles.github.io/large-print-puzzles/packs/large-print-sudoku-60/</link>
-      <enclosure url="https://frontporchpuzzles.github.io/large-print-puzzles/pins/packs/large-print-sudoku-60-wave2.jpg" type="image/jpeg" length="135110" />
-      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">urn:fpp:pin:pins/packs/large-print-sudoku-60-wave2.jpg</guid>
-    </item>
-    <item>
       <title>Two little sudoku grids for December</title>
       <description>Use just the digits 1 through 4 to solve two mini boards from the December pack. Print the free sheet and check the rows against the online key.</description>
       <link>https://frontporchpuzzles.github.io/large-print-puzzles/printables/december-mini-sudoku/</link>
@@ -172,14 +164,6 @@
       <enclosure url="https://frontporchpuzzles.github.io/large-print-puzzles/pins/printables/sudoku-4x4-1.jpg" type="image/jpeg" length="125932" />
       <pubDate>Mon, 07 Sep 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">urn:fpp:pin:pins/printables/sudoku-4x4-1.jpg</guid>
-    </item>
-    <item>
-      <title>Large Print Sudoku for Seniors, 60 Easy Puzzles, 4x4 to 9x9 Printable PDF</title>
-      <description>Sixty easy sudoku in big, clear numbers that build up step by step, from mini 4x4 grids for newcomers to classic 9x9 for keen solvers. Every puzzle has exactly one solution. See inside the pack and find printable activity ideas for home or senior groups.</description>
-      <link>https://frontporchpuzzles.github.io/large-print-puzzles/packs/large-print-sudoku-60/</link>
-      <enclosure url="https://frontporchpuzzles.github.io/large-print-puzzles/pins/packs/large-print-sudoku-60.jpg" type="image/jpeg" length="147059" />
-      <pubDate>Mon, 31 Aug 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">urn:fpp:pin:pins/packs/large-print-sudoku-60.jpg</guid>
     </item>
   </channel>
 </rss>
